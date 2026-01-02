@@ -3,6 +3,8 @@ import { useAuth } from "./AuthContext"
 import { getClients } from "../services/clientService";
 import { getUsers } from "../services/userService";
 import { getProducts } from "../services/productService";
+import { getSales } from "../services/salesService";
+
 
 const ResourcesContext = createContext();
 
@@ -12,20 +14,23 @@ export const ResourcesProvider = ({ children }) => {
     const [clients, setClients] = useState([]);
     const [users, setUsers] = useState([]);
     const [products, setProducts] = useState([]);
+    const [sales, setSales] = useState([])
     const [loadingResources, setLoadingResources] = useState(false);
 
     const loadResources = async () => {
         if (!token) return;
         setLoadingResources(true);
         try {
-            const [clientsData, usersData, productsData] = await Promise.all([
+            const [clientsData, usersData, productsData, salesData] = await Promise.all([
                 getClients(token),
                 getUsers(token),
-                getProducts(token)
+                getProducts(token),
+                getSales(token)
             ]);
             setClients(clientsData);
             setUsers(usersData);
             setProducts(productsData);
+            setSales(salesData)
         } catch (error) {
             console.error("Error loading resources:", error);
         } finally {
@@ -65,11 +70,16 @@ export const ResourcesProvider = ({ children }) => {
         return product ? product : { name: 'Desconocido' };
     };
 
+    const getAllSales = () => {
+        return sales;
+    }
+
     return (
         <ResourcesContext.Provider value={{
             getAllClients,
             getAllUsers,
             getAllProducts,
+            getAllSales,
             clients,
             users,
             loadingResources,

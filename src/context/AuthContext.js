@@ -22,7 +22,6 @@ export const AuthProvider = ({ children }) => {
                 email: decoded.email
             });
 
-            console.log("Usuario decodificado:", decoded);
             return { success: true };
         } catch (error) {
             return { success: false, error };

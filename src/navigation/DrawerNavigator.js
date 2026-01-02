@@ -29,7 +29,8 @@ export default function DrawerNavigator() {
                 component={DashboardScreen}
                 options={{
                     drawerIcon: ({ color }) => <Ionicons name="grid-outline" size={22} color={color} />,
-                    title: 'Inicio'
+                    title: 'Inicio',
+                    drawerLabelStyle: { color: '#191b19ff' }
                 }}
             />
             <Drawer.Screen
@@ -37,7 +38,8 @@ export default function DrawerNavigator() {
                 component={CategoriesScreen}
                 options={{
                     drawerIcon: ({ color }) => <Ionicons name="list-outline" size={22} color={color} />,
-                    title: 'Categorías'
+                    title: 'Categorías',
+                    drawerLabelStyle: { color: '#191b19ff' }
                 }}
             />
             <Drawer.Screen
@@ -45,7 +47,8 @@ export default function DrawerNavigator() {
                 component={ProductsScreen}
                 options={{
                     drawerIcon: ({ color }) => <MaterialIcons name="inventory" size={22} color={color} />,
-                    title: 'Productos'
+                    title: 'Productos',
+                    drawerLabelStyle: { color: '#191b19ff' }
                 }}
             />
             <Drawer.Screen
@@ -53,7 +56,8 @@ export default function DrawerNavigator() {
                 component={ClientsScreen}
                 options={{
                     drawerIcon: ({ color }) => <Fontisto name="persons" size={22} color={color} />,
-                    title: 'Clientes'
+                    title: 'Clientes',
+                    drawerLabelStyle: { color: '#191b19ff' }
                 }}
             />
             <Drawer.Screen
@@ -61,7 +65,8 @@ export default function DrawerNavigator() {
                 component={UsersScreen}
                 options={{
                     drawerIcon: ({ color }) => <Fontisto name="person" size={22} color={color} />,
-                    title: 'Usuarios'
+                    title: 'Usuarios',
+                    drawerLabelStyle: { color: '#191b19ff' }
                 }}
             />
             <Drawer.Screen
@@ -69,7 +74,8 @@ export default function DrawerNavigator() {
                 component={SalesScreen}
                 options={{
                     drawerIcon: ({ color }) => <MaterialIcons name="point-of-sale" size={22} color={color} />,
-                    title: 'Ventas'
+                    title: 'Ventas',
+                    drawerLabelStyle: { color: '#191b19ff' }
                 }}
             />
 

@@ -10,7 +10,7 @@ export default function SaleModal({ visible, onClose, mode, saleId, onUpdate }) 
 
     const [loading, setLoading] = useState(false);
     const { token } = useAuth();
-    const { getProduct, getClient, getUser, getAllClients, getAllUsers, getAllProducts, loadingResources } = useResources();
+    const { getProduct, getClient, getUser, getAllClients, getAllProducts, loadingResources } = useResources();
     const [formData, setFormData] = useState({ clientId: '', userId: '', total: '', products: [], canceled: '', createdAt: '' });
 
     const [clients, setClients] = useState([]);
@@ -28,7 +28,6 @@ export default function SaleModal({ visible, onClose, mode, saleId, onUpdate }) 
         }
     }, [visible, saleId, mode]);
 
-    // Calcular total automáticamente en modo 'create'
     useEffect(() => {
         if (mode === 'create') {
             const calculatedTotal = formData.products.reduce((sum, item) => {

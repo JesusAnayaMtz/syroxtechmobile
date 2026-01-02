@@ -104,15 +104,15 @@ export default function ClientsModal({ visible, onClose, clientId, mode, onUpdat
                     ) : (
                         <View>
                             <Text style={styles.label}>Nombre</Text>
-                            <TextInput style={styles.input} value={formData.name} onChangeText={text => setFormData({ ...formData, name: text })} />
+                            <TextInput style={[styles.input, mode === 'view' && styles.inputDisabled]} value={formData.name} onChangeText={text => setFormData({ ...formData, name: text })} editable={mode !== 'view'} />
                             <Text style={styles.label}>Email</Text>
-                            <TextInput style={styles.input} value={formData.email} onChangeText={text => setFormData({ ...formData, email: text })} />
+                            <TextInput style={[styles.input, mode === 'view' && styles.inputDisabled]} value={formData.email} onChangeText={text => setFormData({ ...formData, email: text })} editable={mode !== 'view'} />
                             <Text style={styles.label}>Teléfono</Text>
-                            <TextInput style={styles.input} value={formData.phone} onChangeText={text => setFormData({ ...formData, phone: text })} />
+                            <TextInput style={[styles.input, mode === 'view' && styles.inputDisabled]} value={formData.phone} onChangeText={text => setFormData({ ...formData, phone: text })} editable={mode !== 'view'} />
                             <Text style={styles.label}>Dirección</Text>
-                            <TextInput style={styles.input} value={formData.address} onChangeText={text => setFormData({ ...formData, address: text })} />
+                            <TextInput style={[styles.input, mode === 'view' && styles.inputDisabled]} value={formData.address} onChangeText={text => setFormData({ ...formData, address: text })} editable={mode !== 'view'} />
                             <Text style={styles.label}>Código Postal</Text>
-                            <TextInput style={styles.input} value={formData.zipCode} onChangeText={text => setFormData({ ...formData, zipCode: text })} />
+                            <TextInput style={[styles.input, mode === 'view' && styles.inputDisabled]} value={formData.zipCode} onChangeText={text => setFormData({ ...formData, zipCode: text })} editable={mode !== 'view'} />
                             {mode === 'view' && (
                                 <>
                                     <Text style={styles.label}>Estado</Text>

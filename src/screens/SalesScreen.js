@@ -47,8 +47,30 @@ export default function SalesScreen() {
 
     const handleDelete = async (id) => {
         try {
-            await deleteSale(token, id);
-            fetchData();
+            Alert.alert(
+                'Confirmar eliminación',
+                '¿Estás seguro de que deseas cancelar esta venta?',
+                [
+                    {
+                        text: 'Cancelar',
+                        onPress: () => console.log('Cancelado'),
+                        style: 'cancel',
+                    },
+                    {
+                        text: 'Eliminar',
+                        onPress: async () => {
+                            try {
+                                await deleteSale(token, id);
+                                fetchData();
+                            } catch (error) {
+                                console.error("Delete error:", error);
+                                const errorMessage = typeof error === 'string' ? error : (error.message || JSON.stringify(error));
+                                Alert.alert("Error", errorMessage);
+                            }
+                        },
+                    },
+                ]
+            );
         } catch (error) {
             console.error("Delete error:", error);
             const errorMessage = typeof error === 'string' ? error : (error.message || JSON.stringify(error));
@@ -67,14 +89,19 @@ export default function SalesScreen() {
                 <Text style={styles.statusText}>Fecha: {item.createdAt}</Text>
                 <Text style={styles.totalText}>Total: ${item.total}</Text>
             </View>
-
             <View style={styles.actionsCol}>
-                <TouchableOpacity onPress={() => handleAction(item.id, 'view')}>
-                    <Ionicons name="eye-outline" size={22} color="#3b82f6" />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => handleDelete(item.id)}>
-                    <Ionicons name="trash-outline" size={22} color="#ef4444" />
-                </TouchableOpacity>
+                <View>
+                    <TouchableOpacity onPress={() => handleAction(item.id, 'view')}>
+                        <Ionicons name="eye-outline" size={22} color="#3b82f6" />
+                    </TouchableOpacity>
+                </View>
+                <View>
+                    {item.canceled ? null : (
+                        <TouchableOpacity onPress={() => handleDelete(item.id)}>
+                            <Ionicons name="trash-outline" size={22} color="#ef4444" />
+                        </TouchableOpacity>
+                    )}
+                </View>
             </View>
         </View>
     );

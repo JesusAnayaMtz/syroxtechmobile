@@ -1,19 +1,29 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
+import { useResources } from "../context/ResourcesContext";
 
 export default function DashboardScreen() {
 
+    const { getAllSales, getAllProducts } = useResources();
+
     const { user, signOut } = useAuth();
-    // Datos temporales
+
+    const ventasCancelada = getAllSales().filter(s => s.canceled === true);
+    const montoTotalVentasCanceladas = ventasCancelada.reduce((total, sale) => total + sale.total, 0);
+
+    const montoTotalVentas = getAllSales().reduce((total, sale) => total + sale.total, 0);
+
+    const prodductosActivos = getAllProducts().filter(p => p.isActive === true);
+
     const cards = [
-        { id: 1, title: 'Ventas', icon: 'cart', color: '#3b82f6' },
-        { id: 2, title: 'Productos', icon: 'cube', color: '#10b981' },
-        { id: 3, title: 'Clientes', icon: 'people', color: '#f59e0b' },
-        { id: 4, title: 'Usuarios', icon: 'person', color: '#ef4444' },
+        { id: 1, title: 'Ventas Totales', icon: 'attach-money', color: '#22af1bff', value: `$${montoTotalVentas}` },
+        { id: 2, title: 'Ventas Canceladas', icon: 'cancel', color: '#ba0f0fff', value: ventasCancelada.length },
+        { id: 3, title: 'Totales Canceladas', icon: 'money-off', color: '#ba0f0fff', value: `$${montoTotalVentasCanceladas}` },
+        { id: 4, title: 'Productos Activos', icon: 'archive', color: '#10b981', value: prodductosActivos.length },
     ];
+
 
     return (
         <View style={styles.container}>
@@ -24,8 +34,9 @@ export default function DashboardScreen() {
                 <View style={styles.grid}>
                     {cards.map((item) => (
                         <TouchableOpacity key={item.id} style={styles.card}>
-                            <Ionicons name={item.icon} size={40} color={item.color} />
+                            <MaterialIcons name={item.icon} size={40} color={item.color} />
                             <Text style={styles.cardText}>{item.title}</Text>
+                            <Text style={styles.cardValue}>{item.value}</Text>
                         </TouchableOpacity>
                     ))}
                 </View>
@@ -78,6 +89,11 @@ const styles = StyleSheet.create({
         marginTop: 10,
         fontSize: 16,
         fontWeight: '600',
+        color: '#f1f5f9',
+    },
+    cardValue: {
+        fontSize: 24,
+        fontWeight: 'bold',
         color: '#f1f5f9',
     },
 });

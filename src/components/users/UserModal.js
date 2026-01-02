@@ -81,9 +81,19 @@ export default function UsersModal({ visible, onClose, userId, mode, onUpdate })
                     ) : (
                         <View>
                             <Text style={styles.label}>Nombre</Text>
-                            <TextInput style={styles.input} value={formData.name} onChangeText={text => setFormData({ ...formData, name: text })} />
+                            <TextInput
+                                style={[styles.input, mode === 'view' && styles.inputDisabled]}
+                                value={formData.name}
+                                onChangeText={text => setFormData({ ...formData, name: text })}
+                                editable={mode !== 'view'}
+                            />
                             <Text style={styles.label}>Email</Text>
-                            <TextInput style={styles.input} value={formData.email} onChangeText={text => setFormData({ ...formData, email: text })} />
+                            <TextInput
+                                style={[styles.input, mode === 'view' && styles.inputDisabled]}
+                                value={formData.email}
+                                onChangeText={text => setFormData({ ...formData, email: text })}
+                                editable={mode !== 'view'}
+                            />
                             {mode !== 'view' && (
                                 <>
                                     <Text style={styles.label}>Contraseña</Text>

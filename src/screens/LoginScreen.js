@@ -28,7 +28,8 @@ export default function LoginScreen() {
             const response = await signIn(email, password)
             if (response.success) {
             } else {
-                Alert.alert("Error", response.error.message)
+                const errorMessage = typeof response.error === 'string' ? response.error : (response.error?.message || 'Error desconocido');
+                Alert.alert("Error", errorMessage)
             }
         } catch (error) {
             Alert.alert("Error", error.message)
